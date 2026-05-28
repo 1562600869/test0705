@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>写作冲刺 - Writing Sprint</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✍️ 写作冲刺</h1>
+            <p class="subtitle">追踪你的写作进度，达成目标！</p>
+        </header>
+
+        <main>
+            <section id="setup-section" class="card">
+                <h2>🎯 创建新冲刺</h2>
+                <form id="sprint-form">
+                    <div class="form-group">
+                        <label for="sprint-name">冲刺名称</label>
+                        <input type="text" id="sprint-name" placeholder="例如：2024年11月小说创作" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="target-words">目标字数</label>
+                        <input type="number" id="target-words" min="1" placeholder="例如：50000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="start-date">开始日期</label>
+                        <input type="date" id="start-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="end-date">截止日期</label>
+                        <input type="date" id="end-date" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">开始冲刺！</button>
+                </form>
+            </section>
+
+            <section id="active-section" class="card hidden">
+                <div class="sprint-header">
+                    <h2 id="current-sprint-name"></h2>
+                    <button id="end-sprint-btn" class="btn btn-secondary">结束冲刺</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">今日应写</div>
+                        <div class="stat-value" id="daily-target">0</div>
+                        <div class="stat-unit">字</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">已完成</div>
+                        <div class="stat-value" id="total-words">0</div>
+                        <div class="stat-unit">字</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">还差</div>
+                        <div class="stat-value" id="remaining-words">0</div>
+                        <div class="stat-unit">字</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">预计完成</div>
+                        <div class="stat-value" id="estimated-date">-</div>
+                        <div class="stat-unit">日期</div>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="progress-percent">0%</span>
+                        <span id="progress-detail">0 / 0 字</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📝 今日记录</h3>
+                    <div class="daily-input">
+                        <input type="number" id="today-words" min="0" placeholder="输入今天写的字数">
+                        <button id="add-today-btn" class="btn btn-primary">记录</button>
+                    </div>
+                    <div id="today-recorded" class="recorded-info hidden">
+                        今日已记录：<span id="today-words-recorded">0</span> 字
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📈 进度图表</h3>
+                    <div class="chart-container">
+                        <canvas id="progress-chart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="legend-line ideal"></span>理想进度</span>
+                        <span class="legend-item"><span class="legend-line actual"></span>实际进度</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📋 每日记录</h3>
+                    <div id="daily-records" class="daily-records"></div>
+                </div>
+            </section>
+
+            <section id="history-section" class="card">
+                <h2>📚 历史冲刺</h2>
+                <div id="history-list" class="history-list"></div>
+                <div id="no-history" class="empty-state">
+                    还没有历史记录，开始你的第一次写作冲刺吧！
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>💪 坚持写作，你能行！</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
